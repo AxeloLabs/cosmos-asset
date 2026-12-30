@@ -9,6 +9,7 @@ The source of truth of every logo and favicon of cosmos (the monorepo-root `axel
 | `cosmos/dolphin-folder/`, `cosmos/colorator/` | Dolphin |
 | `cosmos/vscode-menu/` | VS Code |
 | `wikator/kde-panel/` | The launcher of wikator-web: the logo of cosmos in the colors of Axelo |
+| `wikator/favicon/` | The tab of wikator-web: the same drawing |
 
 Each icon of `cosmos/` exists in `dark` (for a dark background) and in `light`.
 
