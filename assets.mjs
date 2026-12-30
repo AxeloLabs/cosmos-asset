@@ -14,7 +14,11 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
-const monorepo = dirname(root);
+// The repos of cosmos stand next to the main checkout of this one: a worktree of cosmos-asset reads them there.
+const checkout = dirname(
+  execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: root, encoding: 'utf8' }).trim(),
+);
+const monorepo = dirname(checkout);
 const mode = process.argv[2];
 if (!['check', 'sync'].includes(mode)) {
   console.error('usage: node assets.mjs check|sync');
@@ -44,7 +48,7 @@ const groups = new Set(sources.map((path) => path.split('/')[0]));
 
 /** The repos next to this one. */
 const repos = readdirSync(monorepo, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && entry.name !== basename(root))
+  .filter((entry) => entry.isDirectory() && entry.name !== basename(checkout))
   .map((entry) => entry.name)
   .filter((name) => existsSync(join(monorepo, name, '.git')))
   .sort();
