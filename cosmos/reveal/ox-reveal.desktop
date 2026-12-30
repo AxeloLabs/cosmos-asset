@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ox-reveal
+Exec=/home/cosmos2/axelo/axelo--cosmos-v4/cosmos-asset/cosmos/reveal/ox-reveal %u
+MimeType=x-scheme-handler/ox-reveal;
+NoDisplay=true
+Terminal=false

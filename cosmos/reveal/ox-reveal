@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Open in Dolphin the folder of an asset clicked in ../index.html (URL scheme ox-reveal:)."""
+import pathlib
+import subprocess
+import sys
+import urllib.parse
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+relative = urllib.parse.unquote(sys.argv[1].partition(":")[2])
+target = (ROOT / relative).resolve()
+# Any web page can call a URL scheme: only an existing file of this asset folder is shown.
+if ROOT not in target.parents or not target.is_file():
+    sys.exit("ox-reveal: not an asset file")
+subprocess.Popen(["dolphin", "--new-window", "--select", str(target)])
